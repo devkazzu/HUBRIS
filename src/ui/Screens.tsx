@@ -33,6 +33,11 @@ export function Menu({ s, engine }: { s: Snapshot; engine: Engine }) {
   return (
     <main className="pointer-events-none absolute inset-0">
       <h1 className="sr-only">Hubris</h1>
+<img
+  src="/hubris-logo.png"
+  alt="HUBRIS Game Logo"
+  className="absolute top-12 left-1/2 -translate-x-1/2 w-36 sm:w-44 h-auto object-contain drop-shadow-2xl"
+/>
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[rgb(4_32_46/0.85)] to-transparent" />
       <div className="safe absolute right-0 top-0">
         <SoundButton muted={s.muted} onClick={engine.toggleMute} />
