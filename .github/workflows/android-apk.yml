@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Build web game
-        run: npm run build
+        run: node ./node_modules/vite/bin/vite.js build
       - name: Add Android platform
         run: npx cap add android
       - name: Sync Capacitor
