@@ -19,6 +19,10 @@ jobs:
           distribution: temurin
           java-version: 21
       - name: Install dependencies
+             - name: Fix Capacitor permissions
+        run: |
+          chmod +x node_modules/.bin/cap
+          chmod +x node_modules/@capacitor/cli/bin/capacitor
         run: npm install
       - name: Build web game
         run: node ./node_modules/vite/bin/vite.js build
