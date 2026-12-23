@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Ysabeau";
+  src: url("./ysabeau.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Ysabeau", "Optima", "Candara", sans-serif;
+  --color-ivory: #fff6e6;
+  --color-gold: #ffc65c;
+  --color-ember: #ff8a3c;
+  --color-ink: #07283a;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #0b3a4e;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ivory);
+  font-variant-numeric: lining-nums;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hud-text {
+  text-shadow: 0 1px 2px rgb(4 24 38 / 0.55), 0 0 18px rgb(4 24 38 / 0.45);
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums !important;
+}
+
+.safe {
+  padding: max(1rem, env(safe-area-inset-top)) max(1.1rem, env(safe-area-inset-right))
+    max(1.1rem, env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
+}
+
+.btn {
+  min-height: 48px;
+  padding: 0.55rem 1.5rem 0.65rem;
+  border-radius: 3px;
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-main {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+.btn-main:hover {
+  background: #ffdb94;
+}
+.btn-quiet {
+  background: rgb(7 40 58 / 0.55);
+  color: var(--color-ivory);
+}
+.btn-quiet:hover {
+  background: rgb(7 40 58 / 0.85);
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 3px;
+  background: rgb(7 40 58 / 0.42);
+  color: var(--color-ivory);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.icon-btn:hover {
+  background: rgb(7 40 58 / 0.75);
+}
+:focus-visible {
+  outline: 2px solid var(--color-ivory);
+  outline-offset: 3px;
+}
+
+@keyframes banner {
+  0% { opacity: 0; transform: translateY(14px); }
+  12%, 74% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-8px); }
+}
+.banner {
+  animation: banner 3.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -4.5rem 50%;
+  width: min(46rem, 100vw);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(6 34 50 / 0.5), rgb(6 34 50 / 0.28) 55%, transparent);
+}
+@keyframes callout {
+  0% { opacity: 0; transform: translateY(8px) scale(0.94); }
+  14%, 60% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+.callout {
+  animation: callout 1.15s ease-out both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.rise {
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+  @keyframes banner { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes callout { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+}
+
+.controls-touch { display: none; }
+@media (pointer: coarse) {
+  .controls-keys { display: none; }
+  .controls-touch { display: block; }
+}
+
+/* Phones held sideways */
+@media (max-height: 480px) {
+  .menu-line { font-size: 1.6rem; }
+  .menu-about { margin-top: 0.35rem; font-size: 1rem; }
+  .menu-row { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  .banner { top: 12%; }
+  .banner-name { font-size: 2.8rem; }
+  .banner p:last-child { margin-top: 0.4rem; font-size: 1.1rem; }
+}
